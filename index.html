@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Spa - Premium Wellness Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .service-card {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #374151;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+        }
+        
+        .mobile-menu.active {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('home')">
+                    <img src="./images/logo.png" alt="Serenity Spa Logo" class="w-10 h-10 object-contain" onerror="this.src=''; this.style.display='none';">
+                    <h1 class="text-2xl font-bold text-gray-800">Serenity Spa</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav hidden md:flex space-x-8">
+                    <a href="#" onclick="showPage('home')" class="text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">Home</a>
+                    <a href="#" onclick="showPage('services')" class="text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">Services</a>
+                    <a href="#" onclick="showPage('booking')" class="text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">Book Now</a>
+                    <a href="#" onclick="showPage('contact')" class="text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">Contact</a>
+                </nav>
+                
+                <!-- Mobile Hamburger -->
+                <div class="hamburger md:hidden" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <nav class="py-4">
+                    <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="block py-2 px-4 text-gray-700 hover:bg-gray-100">Home</a>
+                    <a href="#" onclick="showPage('services'); toggleMobileMenu()" class="block py-2 px-4 text-gray-700 hover:bg-gray-100">Services</a>
+                    <a href="#" onclick="showPage('booking'); toggleMobileMenu()" class="block py-2 px-4 text-gray-700 hover:bg-gray-100">Book Now</a>
+                    <a href="#" onclick="showPage('contact'); toggleMobileMenu()" class="block py-2 px-4 text-gray-700 hover:bg-gray-100">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="relative h-screen flex items-center justify-center bg-blue-100">
+            <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop>
+                <source src="./videos/spa-hero.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+            <div class="relative z-10 text-center text-white px-4 fade-in">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">Welcome to Serenity</h2>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Experience ultimate relaxation and rejuvenation in our luxurious spa environment</p>
+                <button onclick="showPage('booking')" class="btn-primary text-white px-8 py-4 rounded-full text-lg font-semibold">
+                    Book Your Experience
+                </button>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 fade-in">
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Services</h3>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto">Discover our range of premium wellness treatments designed to restore your mind, body, and spirit</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden hover-lift" onclick="selectService('Relaxation Massage'); showPage('booking')">
+                        <img src="./images/massage.jpg" alt="Relaxation Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Massage service image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Relaxation Massage</h4>
+                            <p class="text-gray-600 mb-4">Unwind with our signature full-body massage therapy</p>
+                            <span class="text-blue-600 font-semibold">From ₦180,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden hover-lift" onclick="selectService('Facial Treatment'); showPage('booking')">
+                        <img src="./images/facial.jpg" alt="Facial Treatment" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Facial treatment image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Facial Treatment</h4>
+                            <p class="text-gray-600 mb-4">Rejuvenate your skin with our premium facial services</p>
+                            <span class="text-blue-600 font-semibold">From ₦135,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden hover-lift" onclick="selectService('Aromatherapy'); showPage('booking')">
+                        <img src="./images/aromatherapy.jpg" alt="Aromatherapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Aromatherapy image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Aromatherapy</h4>
+                            <p class="text-gray-600 mb-4">Heal your senses with our essential oil treatments</p>
+                            <span class="text-blue-600 font-semibold">From ₦120,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">All Services</h2>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto">Complete wellness solutions for your mind, body, and soul</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Relaxation Massage'); showPage('booking')">
+                        <img src="./images/massage.jpg" alt="Relaxation Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Massage service'; this.style.backgroundColor='#e5e7eb';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Relaxation Massage</h4>
+                            <p class="text-gray-600 mb-4">60-minute full body massage with premium oils</p>
+                            <span class="text-blue-600 font-semibold text-lg">₦180,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Deep Tissue Massage'); showPage('booking')">
+                        <img src="./images/deep-tissue.jpg" alt="Deep Tissue Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Deep tissue massage'; this.style.backgroundColor='#e5e7eb';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Deep Tissue Massage</h4>
+                            <p class="text-gray-600 mb-4">Therapeutic massage for muscle tension relief</p>
+                            <span class="text-blue-600 font-semibold text-lg">₦210,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Facial Treatment'); showPage('booking')">
+                        <img src="./images/facial.jpg" alt="Facial Treatment" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Facial treatment'; this.style.backgroundColor='#e5e7eb';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Facial Treatment</h4>
+                            <p class="text-gray-600 mb-4">Customized facial for all skin types</p>
+                            <span class="text-blue-600 font-semibold text-lg">₦135,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Aromatherapy'); showPage('booking')">
+                        <img src="./images/aromatherapy.jpg" alt="Aromatherapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Aromatherapy'; this.style.backgroundColor='#e5e7eb';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Aromatherapy</h4>
+                            <p class="text-gray-600 mb-4">Essential oil therapy for relaxation</p>
+                            <span class="text-blue-600 font-semibold text-lg">₦120,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Hot Stone Therapy'); showPage('booking')">
+                        <img src="./images/hot-stone.jpg" alt="Hot Stone Therapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Hot stone therapy'; this.style.backgroundColor='#e5e7eb';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Hot Stone Therapy</h4>
+                            <p class="text-gray-600 mb-4">Heated stone massage for deep relaxation</p>
+                            <span class="text-blue-600 font-semibold text-lg">₦240,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Body Wrap'); showPage('booking')">
+                        <img src="./images/body-wrap.jpg" alt="Body Wrap" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Body wrap treatment'; this.style.backgroundColor='#e5e7eb';">
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Body Wrap</h4>
+                            <p class="text-gray-600 mb-4">Detoxifying and moisturizing body treatment</p>
+                            <span class="text-blue-600 font-semibold text-lg">₦165,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking" class="page">
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 max-w-2xl">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Book Your Appointment</h2>
+                    <p class="text-gray-600 text-lg">Schedule your perfect spa experience</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <form id="bookingForm" onsubmit="submitBooking(event)" action="https://script.google.com/macros/s/AKfycbx432aDHrg7MSnHF2MENcCyCMHPHsSK_TB9Lk10q6CJQmeSQXeQkhzU5bHc19qQfHfN/exec" method="POST">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">First Name *</label>
+                                <input type="text" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Last Name *</label>
+                                <input type="text" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email *</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Phone Number *</label>
+                                <input type="tel" name="phone" required minlength="11" maxlength="11" pattern="[0-9]{11}" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="01234567890" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Choose a Service *</label>
+                            <select id="serviceSelect" name="service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-gray-800 bg-white">
+                                <option value="" class="text-gray-800">Select a service</option>
+                                <option value="Relaxation Massage - ₦180,000" class="text-gray-800">Relaxation Massage - ₦180,000</option>
+                                <option value="Deep Tissue Massage - ₦210,000" class="text-gray-800">Deep Tissue Massage - ₦210,000</option>
+                                <option value="Facial Treatment - ₦135,000" class="text-gray-800">Facial Treatment - ₦135,000</option>
+                                <option value="Aromatherapy - ₦120,000" class="text-gray-800">Aromatherapy - ₦120,000</option>
+                                <option value="Hot Stone Therapy - ₦240,000" class="text-gray-800">Hot Stone Therapy - ₦240,000</option>
+                                <option value="Body Wrap - ₦165,000" class="text-gray-800">Body Wrap - ₦165,000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Preferred Date *</label>
+                                <input type="date" name="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Preferred Time *</label>
+                                <select name="time" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                                    <option value="">Select time</option>
+                                    <option value="9:00 AM">9:00 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="1:00 PM">1:00 PM</option>
+                                    <option value="2:00 PM">2:00 PM</option>
+                                    <option value="3:00 PM">3:00 PM</option>
+                                    <option value="4:00 PM">4:00 PM</option>
+                                    <option value="5:00 PM">5:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Special Requests</label>
+                            <textarea name="specialRequests" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="Any special requests or notes..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg text-lg font-semibold">
+                            Confirm Booking
+                        </button>
+                        
+                        <!-- Booking Confirmation Message -->
+                        <div id="bookingMessage" class="mt-4 p-4 rounded-lg text-center hidden">
+                            <p class="font-semibold"></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+                    <p class="text-gray-600 text-lg">Get in touch for any inquiries or questions</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-6">Send us a Message</h3>
+                        <form id="contactForm" onsubmit="submitContact(event)" action="https://script.google.com/macros/s/AKfycbzXFpGJPjx7VCBqC4w5R-5Yp6ga9NsiKqdACKwE8-GHSLHVXWm7cAMe79lLYpxFwI2sDQ/exec" method="POST">
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-semibold mb-2">Name *</label>
+                                <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-semibold mb-2">Email *</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                                <input type="tel" name="phone" minlength="11" maxlength="11" pattern="[0-9]{11}" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="01234567890" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-semibold mb-2">Subject *</label>
+                                <input type="text" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-semibold mb-2">Message *</label>
+                                <textarea name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" placeholder="Your message..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg text-lg font-semibold">
+                                Send Message
+                            </button>
+                            
+                            <!-- Contact Confirmation Message -->
+                            <div id="contactMessage" class="mt-4 p-4 rounded-lg text-center hidden">
+                                <p class="font-semibold"></p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="space-y-8">
+                        <div class="bg-white rounded-xl shadow-lg p-8">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Visit Us</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mt-1">
+                                        <span class="text-white text-sm">📍</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Address</p>
+                                        <p class="text-gray-600">123 Wellness Street<br>Serenity City, SC 12345</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mt-1">
+                                        <span class="text-white text-sm">📞</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Phone</p>
+                                        <p class="text-gray-600">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mt-1">
+                                        <span class="text-white text-sm">✉️</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Email</p>
+                                        <p class="text-gray-600">info@serenityspa.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg p-8">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Opening Hours</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Monday - Friday</span>
+                                    <span class="font-semibold text-gray-800">9:00 AM - 8:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Saturday</span>
+                                    <span class="font-semibold text-gray-800">9:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Sunday</span>
+                                    <span class="font-semibold text-gray-800">10:00 AM - 5:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-300">© 2025 Serenity Spa. All rights reserved.</p>
+            <div class="mt-4 space-x-4">
+                <button onclick="showModal('privacy')" class="text-blue-400 hover:text-blue-300 transition-colors">Privacy Policy</button>
+                <button onclick="showModal('terms')" class="text-blue-400 hover:text-blue-300 transition-colors">Terms of Service</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold">Privacy Policy</h3>
+                    <button onclick="closeModal('privacy')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-600 mb-4">At Serenity Spa, we are committed to protecting your privacy and personal information.</p>
+                <h4 class="font-semibold mb-2">Information We Collect</h4>
+                <p class="text-gray-600 mb-4">We collect information you provide when booking appointments, including your name, contact details, and service preferences.</p>
+                <h4 class="font-semibold mb-2">How We Use Your Information</h4>
+                <p class="text-gray-600 mb-4">Your information is used solely for appointment scheduling, service delivery, and communication regarding your spa experience.</p>
+                <h4 class="font-semibold mb-2">Data Security</h4>
+                <p class="text-gray-600">We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold">Terms of Service</h3>
+                    <button onclick="closeModal('terms')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+            </div>
+            <div class="p-6">
+                <h4 class="font-semibold mb-2">Booking and Cancellation Policy</h4>
+                <p class="text-gray-600 mb-4">Appointments must be cancelled at least 24 hours in advance. Late cancellations may incur a fee.</p>
+                <h4 class="font-semibold mb-2">Service Guidelines</h4>
+                <p class="text-gray-600 mb-4">Please arrive 15 minutes before your appointment. Late arrivals may result in shortened service time.</p>
+                <h4 class="font-semibold mb-2">Health and Safety</h4>
+                <p class="text-gray-600 mb-4">Please inform us of any health conditions, allergies, or concerns before your treatment.</p>
+                <h4 class="font-semibold mb-2">Payment Terms</h4>
+                <p class="text-gray-600">Payment is due at the time of service. We accept cash, credit cards, and digital payments.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation Functions
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            mobileMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            
+            mobileMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // Service Selection
+        function selectService(serviceName) {
+            const serviceSelect = document.getElementById('serviceSelect');
+            const options = serviceSelect.options;
+            
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].text.includes(serviceName)) {
+                    serviceSelect.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        // Form Submissions
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const messageDiv = document.getElementById('bookingMessage');
+            const messageText = messageDiv.querySelector('p');
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            // Hide previous messages
+            messageDiv.classList.add('hidden');
+            
+            // Submit to Google Sheets
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    messageText.textContent = 'Thank you for your booking! We will contact you shortly to confirm your appointment.';
+                    messageDiv.className = 'mt-4 p-4 rounded-lg text-center bg-green-100 border border-green-300 text-green-800';
+                    form.reset();
+                } else {
+                    throw new Error('Submission failed');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                messageText.textContent = 'There was an error submitting your booking. Please try again or call us directly.';
+                messageDiv.className = 'mt-4 p-4 rounded-lg text-center bg-red-100 border border-red-300 text-red-800';
+            })
+            .finally(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                messageDiv.classList.remove('hidden');
+            });
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const messageDiv = document.getElementById('contactMessage');
+            const messageText = messageDiv.querySelector('p');
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Hide previous messages
+            messageDiv.classList.add('hidden');
+            
+            // Submit to Google Sheets
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    messageText.textContent = 'Thank you for your message! We will get back to you within 24 hours.';
+                    messageDiv.className = 'mt-4 p-4 rounded-lg text-center bg-green-100 border border-green-300 text-green-800';
+                    form.reset();
+                } else {
+                    throw new Error('Submission failed');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                messageText.textContent = 'There was an error sending your message. Please try again or call us directly.';
+                messageDiv.className = 'mt-4 p-4 rounded-lg text-center bg-red-100 border border-red-300 text-red-800';
+            })
+            .finally(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                messageDiv.classList.remove('hidden');
+            });
+        }
+
+        // Modal Functions
+        function showModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Set minimum date to today for booking
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[type="date"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+
+        // Add fade-in animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972adc4b659ff663',t:'MTc1NTc4Njk2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
