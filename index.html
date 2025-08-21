@@ -163,7 +163,7 @@
             <div class="flex justify-between items-center">
                 <!-- Logo and Brand -->
                 <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('home')">
-                    <img src="./images/logo.png" alt="Serenity Spa Logo" class="w-10 h-10 object-contain" onerror="this.src=''; this.style.display='none';">
+                    <img src="spa/logo.jpg" alt="Serenity Spa Logo" class="w-10 h-10 object-contain" onerror="this.src=''; this.style.display='none';">
                     <h1 class="text-2xl font-bold text-gray-800">Serenity Spa</h1>
                 </div>
                 
@@ -200,7 +200,7 @@
         <!-- Hero Section -->
         <section class="relative h-screen flex items-center justify-center bg-blue-100">
             <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop>
-                <source src="./videos/spa-hero.mp4" type="video/mp4">
+                <source src="spa/vid.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
             <div class="absolute inset-0 bg-black bg-opacity-40"></div>
@@ -223,7 +223,7 @@
                 
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden hover-lift" onclick="selectService('Relaxation Massage'); showPage('booking')">
-                        <img src="./images/massage.jpg" alt="Relaxation Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Massage service image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
+                        <img src="spa/relax.jpg" alt="Relaxation Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Massage service image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Relaxation Massage</h4>
                             <p class="text-gray-600 mb-4">Unwind with our signature full-body massage therapy</p>
@@ -232,7 +232,7 @@
                     </div>
                     
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden hover-lift" onclick="selectService('Facial Treatment'); showPage('booking')">
-                        <img src="./images/facial.jpg" alt="Facial Treatment" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Facial treatment image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
+                        <img src="spa/facial.jpg" alt="Facial Treatment" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Facial treatment image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Facial Treatment</h4>
                             <p class="text-gray-600 mb-4">Rejuvenate your skin with our premium facial services</p>
@@ -241,7 +241,7 @@
                     </div>
                     
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden hover-lift" onclick="selectService('Aromatherapy'); showPage('booking')">
-                        <img src="./images/aromatherapy.jpg" alt="Aromatherapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Aromatherapy image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
+                        <img src="spa/aroma.jpg" alt="Aromatherapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Aromatherapy image'; this.style.backgroundColor='#e5e7eb'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Aromatherapy</h4>
                             <p class="text-gray-600 mb-4">Heal your senses with our essential oil treatments</p>
@@ -264,7 +264,7 @@
                 
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Relaxation Massage'); showPage('booking')">
-                        <img src="./images/massage.jpg" alt="Relaxation Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Massage service'; this.style.backgroundColor='#e5e7eb';">
+                        <img src="spa/relax.jpg" alt="Relaxation Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Massage service'; this.style.backgroundColor='#e5e7eb';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Relaxation Massage</h4>
                             <p class="text-gray-600 mb-4">60-minute full body massage with premium oils</p>
@@ -273,7 +273,7 @@
                     </div>
                     
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Deep Tissue Massage'); showPage('booking')">
-                        <img src="./images/deep-tissue.jpg" alt="Deep Tissue Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Deep tissue massage'; this.style.backgroundColor='#e5e7eb';">
+                        <img src="spa/deep.jpg" alt="Deep Tissue Massage" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Deep tissue massage'; this.style.backgroundColor='#e5e7eb';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Deep Tissue Massage</h4>
                             <p class="text-gray-600 mb-4">Therapeutic massage for muscle tension relief</p>
@@ -282,7 +282,7 @@
                     </div>
                     
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Facial Treatment'); showPage('booking')">
-                        <img src="./images/facial.jpg" alt="Facial Treatment" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Facial treatment'; this.style.backgroundColor='#e5e7eb';">
+                        <img src="spa/facial.jpg" alt="Facial Treatment" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Facial treatment'; this.style.backgroundColor='#e5e7eb';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Facial Treatment</h4>
                             <p class="text-gray-600 mb-4">Customized facial for all skin types</p>
@@ -291,7 +291,7 @@
                     </div>
                     
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Aromatherapy'); showPage('booking')">
-                        <img src="./images/aromatherapy.jpg" alt="Aromatherapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Aromatherapy'; this.style.backgroundColor='#e5e7eb';">
+                        <img src="spa/aroma.jpg" alt="Aromatherapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Aromatherapy'; this.style.backgroundColor='#e5e7eb';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Aromatherapy</h4>
                             <p class="text-gray-600 mb-4">Essential oil therapy for relaxation</p>
@@ -300,7 +300,7 @@
                     </div>
                     
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Hot Stone Therapy'); showPage('booking')">
-                        <img src="./images/hot-stone.jpg" alt="Hot Stone Therapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Hot stone therapy'; this.style.backgroundColor='#e5e7eb';">
+                        <img src="spa/hot real.jpg" alt="Hot Stone Therapy" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Hot stone therapy'; this.style.backgroundColor='#e5e7eb';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Hot Stone Therapy</h4>
                             <p class="text-gray-600 mb-4">Heated stone massage for deep relaxation</p>
@@ -309,7 +309,7 @@
                     </div>
                     
                     <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden" onclick="selectService('Body Wrap'); showPage('booking')">
-                        <img src="./images/body-wrap.jpg" alt="Body Wrap" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Body wrap treatment'; this.style.backgroundColor='#e5e7eb';">
+                        <img src="spa/bw.jpg" alt="Body Wrap" class="w-full h-48 object-cover" onerror="this.src=''; this.alt='Body wrap treatment'; this.style.backgroundColor='#e5e7eb';">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold text-gray-800 mb-3">Body Wrap</h4>
                             <p class="text-gray-600 mb-4">Detoxifying and moisturizing body treatment</p>
